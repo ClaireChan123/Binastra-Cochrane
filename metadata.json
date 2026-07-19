@@ -1,0 +1,6 @@
+{
+  "name": "Binastra Cochrane",
+  "description": "Boutique marketing microsite for Binastra Cochrane freehold serviced residences next to IKEA & MyTOWN, Cochrane KL. Explore luxury unit layouts, facilities, location connectivity, and chat on WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
