@@ -2,8 +2,7 @@ import React, { useState, useEffect } from "react";
 import { 
   Building, MapPin, Compass, Shield, Users, 
   Calendar, Car, CircleDollarSign, ChevronDown, 
-  Menu, X, Check, Sparkles, Eye, Maximize2, Layers,
-  Pencil
+  Menu, X, Check, Sparkles, Eye, Maximize2, Layers
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -42,21 +41,12 @@ export default function App() {
     "type-c1": "/unit_type_C1_dualkey.jpg",
   };
 
-  const [imageUrls, setImageUrls] = useState<{ [key: string]: string }>(DEFAULT_IMAGES);
-  const [editingImageKey, setEditingImageKey] = useState<string | null>(null);
-  const [editUrlInput, setEditUrlInput] = useState("");
+  const [imageUrls] = useState<{ [key: string]: string }>(DEFAULT_IMAGES);
 
   useEffect(() => {
     // Clear any stale local storage overrides so that newly uploaded public folder images load instantly.
     localStorage.removeItem("binastra_cochrane_images_v2");
-    setImageUrls(DEFAULT_IMAGES);
   }, []);
-
-  const updateImageUrl = (key: string, url: string) => {
-    const updated = { ...imageUrls, [key]: url };
-    setImageUrls(updated);
-    localStorage.setItem("binastra_cochrane_images_v2", JSON.stringify(updated));
-  };
 
   // Scroll event handlers to shrink header and highlight current nav section
   useEffect(() => {
@@ -511,17 +501,6 @@ export default function App() {
               }
             }}
           />
-          {/* Edit button overlay on bottom left */}
-          <button
-            onClick={() => {
-              setEditingImageKey("hero");
-              setEditUrlInput(imageUrls.hero);
-            }}
-            className="absolute bottom-6 left-6 z-20 bg-maroon-900/90 hover:bg-maroon-800 text-gold-500 border border-gold-500/30 px-4 py-2 rounded-lg flex items-center space-x-2 text-xs font-semibold shadow-md pointer-events-auto transition-colors"
-          >
-            <Pencil className="w-3.5 h-3.5" />
-            <span>Edit Background Image URL</span>
-          </button>
           {/* Gradient overlay for readability */}
           <div className="absolute inset-0 bg-gradient-to-t from-maroon-900 via-maroon-900/50 to-maroon-900/30" />
         </div>
@@ -706,21 +685,6 @@ export default function App() {
                   }}
                 />
                 
-                {/* Edit Button in top-right corner */}
-                <div className="absolute top-4 right-4 z-20">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setEditingImageKey("location");
-                      setEditUrlInput(imageUrls.location);
-                    }}
-                    className="bg-maroon-900/90 hover:bg-maroon-800 text-gold-500 p-2 rounded-lg flex items-center justify-center shadow-md border border-gold-500/30 transition-colors pointer-events-auto"
-                    title="Edit Map Image URL"
-                  >
-                    <Pencil className="w-4 h-4" />
-                  </button>
-                </div>
-                
                 {/* Visual Hover Cue */}
                 <div 
                   onClick={() => setLightboxImage({ src: imageUrls.location, alt: "Binastra Cochrane Location & Connectivity Map" })}
@@ -782,21 +746,6 @@ export default function App() {
                     }
                   }}
                 />
-                
-                {/* Edit Button in top-right corner */}
-                <div className="absolute top-4 right-4 z-20">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setEditingImageKey("facilities");
-                      setEditUrlInput(imageUrls.facilities);
-                    }}
-                    className="bg-maroon-900/90 hover:bg-maroon-800 text-gold-500 p-2 rounded-lg flex items-center justify-center shadow-md border border-gold-500/30 transition-colors pointer-events-auto"
-                    title="Edit Facilities Image URL"
-                  >
-                    <Pencil className="w-4 h-4" />
-                  </button>
-                </div>
                 
                 {/* Visual Hover Cue */}
                 <div 
@@ -921,21 +870,6 @@ export default function App() {
                     }}
                   />
                   
-                  {/* Edit Button in top-right corner */}
-                  <div className="absolute top-4 right-4 z-20">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setEditingImageKey("floorPlan");
-                        setEditUrlInput(imageUrls.floorPlan);
-                      }}
-                      className="bg-maroon-900/90 hover:bg-maroon-800 text-gold-500 p-2 rounded-lg flex items-center justify-center shadow-md border border-gold-500/30 transition-colors pointer-events-auto"
-                      title="Edit Floor Plan Image URL"
-                    >
-                      <Pencil className="w-4 h-4" />
-                    </button>
-                  </div>
-                  
                   {/* Visual Hover Cue */}
                   <div 
                     onClick={() => setLightboxImage({ src: imageUrls.floorPlan, alt: "Binastra Cochrane Typical Tower Floor Plan" })}
@@ -1004,21 +938,6 @@ export default function App() {
                         }
                       }}
                     />
-                  </div>
-
-                  {/* Edit Button in top-right corner of the image card */}
-                  <div className="absolute top-4 right-4 z-20">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setEditingImageKey(unit.id);
-                        setEditUrlInput(imageUrls[unit.id] || unit.image);
-                      }}
-                      className="bg-maroon-900/90 hover:bg-maroon-800 text-gold-500 p-2 rounded-lg flex items-center justify-center shadow-md border border-gold-500/30 transition-colors pointer-events-auto"
-                      title={`Edit ${unit.name} Image URL`}
-                    >
-                      <Pencil className="w-4 h-4" />
-                    </button>
                   </div>
 
                   {/* Lightbox / Zoom Overlay Hint */}
@@ -1440,122 +1359,6 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* --- 12. IMAGE URL EDITING MODAL --- */}
-      <AnimatePresence>
-        {editingImageKey && (
-          <div className="fixed inset-0 z-[100] bg-maroon-950/85 backdrop-blur-md flex items-center justify-center p-4">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 15 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="bg-maroon-900 border border-gold-500/30 rounded-2xl p-6 max-w-lg w-full shadow-2xl relative text-white"
-            >
-              {/* Close button */}
-              <button
-                onClick={() => setEditingImageKey(null)}
-                className="absolute top-4 right-4 text-white/60 hover:text-gold-500 transition-colors focus:outline-none"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <h3 className="font-serif text-xl font-bold text-gold-500 uppercase tracking-wider mb-2 flex items-center space-x-2">
-                <Pencil className="w-5 h-5 shrink-0" />
-                <span>Edit Image URL</span>
-              </h3>
-              
-              <p className="text-xs text-white/70 mb-5 leading-relaxed font-sans">
-                Enter any public image URL (from unsplash, imgur, or your own hosting server) to update the image for <span className="text-gold-300 font-bold uppercase">{editingImageKey.replace("-", " ")}</span>.
-              </p>
-
-              {/* Input */}
-              <div className="space-y-3">
-                <label className="block text-xs font-bold text-gold-500 uppercase tracking-widest">
-                  Custom Image URL
-                </label>
-                <input
-                  type="text"
-                  value={editUrlInput}
-                  onChange={(e) => setEditUrlInput(e.target.value)}
-                  placeholder="e.g., https://images.unsplash.com/photo-..."
-                  className="w-full bg-maroon-950 border border-gold-500/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-all font-mono"
-                />
-              </div>
-
-              {/* Preview Area */}
-              <div className="mt-5 p-2 bg-maroon-950/60 rounded-xl border border-gold-500/10 flex flex-col items-center">
-                <span className="text-[10px] text-gold-300/60 uppercase tracking-widest mb-1.5 font-bold font-sans">Live Preview</span>
-                <div className="w-full h-36 bg-maroon-950/30 rounded-lg flex items-center justify-center overflow-hidden border border-white/5 p-1">
-                  {editUrlInput ? (
-                    <img
-                      src={editUrlInput}
-                      alt="Preview"
-                      className="max-w-full max-h-full object-contain rounded"
-                      onError={(e) => {
-                        (e.target as HTMLElement).style.display = "none";
-                        const sibling = (e.target as HTMLElement).nextElementSibling;
-                        if (sibling) {
-                          (sibling as HTMLElement).style.display = "flex";
-                        }
-                      }}
-                      onLoad={(e) => {
-                        (e.target as HTMLElement).style.display = "block";
-                        const sibling = (e.target as HTMLElement).nextElementSibling;
-                        if (sibling) {
-                          (sibling as HTMLElement).style.display = "none";
-                        }
-                      }}
-                    />
-                  ) : null}
-                  <div className="text-xs text-white/40 font-sans text-center p-2 hidden flex-col items-center justify-center">
-                    <span className="text-red-400 font-semibold text-xs">Failed to load preview image</span>
-                    <span className="text-[10px] mt-1 text-white/50">Verify the URL matches a valid, public image</span>
-                  </div>
-                  {!editUrlInput && (
-                    <span className="text-xs text-white/30 italic">No URL entered yet</span>
-                  )}
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                <button
-                  onClick={() => {
-                    if (editingImageKey) {
-                      updateImageUrl(editingImageKey, editUrlInput);
-                      setEditingImageKey(null);
-                    }
-                  }}
-                  className="flex-1 bg-gold-500 hover:bg-gold-300 text-maroon-900 font-bold py-3 rounded-xl text-xs uppercase tracking-widest transition-all shadow-md flex items-center justify-center space-x-2"
-                >
-                  <Check className="w-4 h-4" />
-                  <span>Save URL</span>
-                </button>
-                
-                <button
-                  onClick={() => {
-                    if (editingImageKey) {
-                      const defVal = DEFAULT_IMAGES[editingImageKey] || "";
-                      setEditUrlInput(defVal);
-                      updateImageUrl(editingImageKey, defVal);
-                      setEditingImageKey(null);
-                    }
-                  }}
-                  className="bg-maroon-800 hover:bg-maroon-700 text-gold-500 border border-gold-500/30 font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-widest transition-all flex items-center justify-center space-x-2"
-                >
-                  <span>Reset to Default</span>
-                </button>
-                
-                <button
-                  onClick={() => setEditingImageKey(null)}
-                  className="bg-transparent hover:bg-white/5 text-white/70 font-semibold py-3 px-4 rounded-xl text-xs uppercase tracking-widest transition-all"
-                >
-                  Cancel
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

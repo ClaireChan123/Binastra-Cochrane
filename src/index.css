@@ -5,9 +5,9 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
   
-  --color-maroon-900: #3A0D1F;
-  --color-maroon-800: #4A0E28;
-  --color-maroon-700: #5A1230;
+  --color-maroon-900: #140F11; /* Luxurious warm charcoal obsidian */
+  --color-maroon-800: #1E1719; /* Slightly lighter premium warm slate */
+  --color-maroon-700: #2D2225; /* Soft, muted warm-plum charcoal */
   --color-gold-500: #C9A66B;
   --color-gold-300: #E4CFA0;
   --color-cream-100: #F7F3EC;
