@@ -506,10 +506,16 @@ export default function App() {
         {/* Background Image Container */}
         <div className="absolute inset-0 z-0">
           <img 
-            src={imageUrls.hero} 
+            src={imageUrls.hero || "/hero_building.jpg"} 
             alt="Binastra Cochrane Luxury Exterior Tower Render" 
             className="w-full h-full object-cover object-center"
             referrerPolicy="no-referrer"
+            onError={(e) => {
+              const target = e.target as HTMLImageElement;
+              if (target.src !== "/hero_building.jpg") {
+                target.src = "/hero_building.jpg";
+              }
+            }}
           />
           {/* Edit button overlay on bottom left */}
           <button
@@ -692,12 +698,18 @@ export default function App() {
             <div className="lg:col-span-7">
               <div className="relative group cursor-zoom-in overflow-hidden rounded-2xl border border-maroon-900/10 shadow-xl bg-white p-2">
                 <img 
-                  src={imageUrls.location} 
+                  src={imageUrls.location || "/location_map.jpg"} 
                   alt="Binastra Cochrane Strategic Location and Connectivity Map" 
                   className="w-full h-auto rounded-xl object-contain hover:scale-[1.02] transition-transform duration-500"
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  onClick={() => setLightboxImage({ src: imageUrls.location, alt: "Binastra Cochrane Location & Connectivity Map" })}
+                  onClick={() => setLightboxImage({ src: imageUrls.location || "/location_map.jpg", alt: "Binastra Cochrane Location & Connectivity Map" })}
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    if (target.src !== "/location_map.jpg") {
+                      target.src = "/location_map.jpg";
+                    }
+                  }}
                 />
                 
                 {/* Edit Button in top-right corner */}
@@ -763,12 +775,18 @@ export default function App() {
             <div className="lg:col-span-7 space-y-4">
               <div className="relative group cursor-zoom-in overflow-hidden rounded-2xl border border-gold-500/20 shadow-2xl bg-maroon-800 p-2">
                 <img 
-                  src={imageUrls.facilities} 
+                  src={imageUrls.facilities || "/facilities_plan_podium.jpg"} 
                   alt="Binastra Cochrane Level 7 Podium Facilities Plan" 
                   className="w-full h-auto rounded-xl object-contain hover:scale-[1.02] transition-transform duration-500"
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  onClick={() => setLightboxImage({ src: imageUrls.facilities, alt: "Binastra Cochrane Level 7 Facilities Plan" })}
+                  onClick={() => setLightboxImage({ src: imageUrls.facilities || "/facilities_plan_podium.jpg", alt: "Binastra Cochrane Level 7 Facilities Plan" })}
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    if (target.src !== "/facilities_plan_podium.jpg") {
+                      target.src = "/facilities_plan_podium.jpg";
+                    }
+                  }}
                 />
                 
                 {/* Edit Button in top-right corner */}
@@ -895,12 +913,18 @@ export default function App() {
               <div className="lg:col-span-7">
                 <div className="relative group cursor-zoom-in overflow-hidden rounded-2xl border border-gold-500/20 shadow-2xl bg-maroon-800 p-2">
                   <img 
-                    src={imageUrls.floorPlan} 
+                    src={imageUrls.floorPlan || "/floor_plan_tower.jpg"} 
                     alt="Binastra Cochrane Typical Tower Residential Floor Layout Plan" 
                     className="w-full h-auto rounded-xl object-contain hover:scale-[1.02] transition-transform duration-500"
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    onClick={() => setLightboxImage({ src: imageUrls.floorPlan, alt: "Binastra Cochrane Typical Tower Floor Plan" })}
+                    onClick={() => setLightboxImage({ src: imageUrls.floorPlan || "/floor_plan_tower.jpg", alt: "Binastra Cochrane Typical Tower Floor Plan" })}
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      if (target.src !== "/floor_plan_tower.jpg") {
+                        target.src = "/floor_plan_tower.jpg";
+                      }
+                    }}
                   />
                   
                   {/* Edit Button in top-right corner */}
@@ -979,6 +1003,12 @@ export default function App() {
                       loading="lazy"
                       referrerPolicy="no-referrer"
                       onClick={() => setLightboxImage({ src: imageUrls[unit.id] || unit.image, alt: `${unit.name} Floor Plan (${unit.size})` })}
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        if (target.src !== unit.image) {
+                          target.src = unit.image;
+                        }
+                      }}
                     />
                   </div>
 
