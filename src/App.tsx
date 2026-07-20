@@ -47,15 +47,9 @@ export default function App() {
   const [editUrlInput, setEditUrlInput] = useState("");
 
   useEffect(() => {
-    const stored = localStorage.getItem("binastra_cochrane_images_v2");
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored);
-        setImageUrls(prev => ({ ...prev, ...parsed }));
-      } catch (e) {
-        console.error(e);
-      }
-    }
+    // Clear any stale local storage overrides so that newly uploaded public folder images load instantly.
+    localStorage.removeItem("binastra_cochrane_images_v2");
+    setImageUrls(DEFAULT_IMAGES);
   }, []);
 
   const updateImageUrl = (key: string, url: string) => {
@@ -114,8 +108,8 @@ export default function App() {
         "longitude": 101.7237
       },
       "numberOfUnits": 830,
-      "image": "https://ais-pre-ipjexpeqgyvl2f33tjc2gb-313477230562.asia-southeast1.run.app/hero_building.jpg",
-      "url": "https://ais-pre-ipjexpeqgyvl2f33tjc2gb-313477230562.asia-southeast1.run.app",
+      "image": "https://binastracochrane.site/hero_building.jpg",
+      "url": "https://binastracochrane.site",
       "telephone": "+60178802526",
       "offers": [
         {
@@ -226,37 +220,37 @@ export default function App() {
           "@type": "ListItem",
           "position": 1,
           "name": "Overview",
-          "item": "https://ais-pre-ipjexpeqgyvl2f33tjc2gb-313477230562.asia-southeast1.run.app/#overview"
+          "item": "https://binastracochrane.site/#overview"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Facilities",
-          "item": "https://ais-pre-ipjexpeqgyvl2f33tjc2gb-313477230562.asia-southeast1.run.app/#facilities"
+          "item": "https://binastracochrane.site/#facilities"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Floor Plans",
-          "item": "https://ais-pre-ipjexpeqgyvl2f33tjc2gb-313477230562.asia-southeast1.run.app/#floor-plans"
+          "item": "https://binastracochrane.site/#floor-plans"
         },
         {
           "@type": "ListItem",
           "position": 4,
           "name": "Pricing",
-          "item": "https://ais-pre-ipjexpeqgyvl2f33tjc2gb-313477230562.asia-southeast1.run.app/#pricing"
+          "item": "https://binastracochrane.site/#pricing"
         },
         {
           "@type": "ListItem",
           "position": 5,
           "name": "Location",
-          "item": "https://ais-pre-ipjexpeqgyvl2f33tjc2gb-313477230562.asia-southeast1.run.app/#location"
+          "item": "https://binastracochrane.site/#location"
         },
         {
           "@type": "ListItem",
           "position": 6,
           "name": "FAQ",
-          "item": "https://ais-pre-ipjexpeqgyvl2f33tjc2gb-313477230562.asia-southeast1.run.app/#faq"
+          "item": "https://binastracochrane.site/#faq"
         }
       ]
     },

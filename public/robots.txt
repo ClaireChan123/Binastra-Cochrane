@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sitemap Location
-Sitemap: https://ais-pre-ipjexpeqgyvl2f33tjc2gb-313477230562.asia-southeast1.run.app/sitemap.xml
+Sitemap: https://binastracochrane.site/sitemap.xml
